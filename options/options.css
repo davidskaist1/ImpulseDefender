@@ -1,0 +1,304 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a1a;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px 100px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  font-size: 28px;
+  color: #00f0ff;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.card {
+  background: #12122a;
+  border: 1px solid #1e1e3a;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-group label {
+  display: block;
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px 14px;
+  background: #1a1a35;
+  border: 1px solid #2a2a50;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #00f0ff;
+}
+
+select {
+  cursor: pointer;
+}
+
+.hint {
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* Toggle switch */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.toggle-label input[type="checkbox"] {
+  display: none;
+}
+
+.toggle-slider {
+  width: 40px;
+  height: 22px;
+  background: #2a2a50;
+  border-radius: 11px;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #666;
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.toggle-label input:checked + .toggle-slider {
+  background: #003344;
+}
+
+.toggle-label input:checked + .toggle-slider::after {
+  transform: translateX(18px);
+  background: #00f0ff;
+}
+
+/* Site list */
+.site-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.site-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a1a35;
+  border: 1px solid #2a2a50;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.site-tag .remove-site {
+  background: none;
+  border: none;
+  color: #ff4466;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+}
+
+.add-site-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-site-row input {
+  flex: 1;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #00f0ff, #0066ff);
+  color: #000;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background: #1a1a35;
+  color: #ccc;
+  border: 1px solid #2a2a50;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: #00f0ff;
+}
+
+.btn-small {
+  background: #1a1a35;
+  color: #00f0ff;
+  border: 1px solid #00f0ff33;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-small:hover {
+  background: #00f0ff11;
+}
+
+.btn-danger {
+  background: #1a1a35;
+  color: #ff4466;
+  border: 1px solid #ff446633;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.btn-danger:hover {
+  background: #ff446611;
+}
+
+/* Save bar */
+.save-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #12122a;
+  border-top: 1px solid #1e1e3a;
+  padding: 16px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+
+#saveStatus {
+  font-size: 13px;
+  color: #00f0ff;
+}
+
+/* Wage type toggle */
+.wage-type-toggle {
+  display: flex;
+  background: #1a1a35;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2a2a50;
+}
+
+.wage-type-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wage-type-btn.active {
+  background: linear-gradient(135deg, #00f0ff22, #0066ff22);
+  color: #00f0ff;
+  font-weight: 600;
+}
+
+.wage-type-btn:hover:not(.active) {
+  color: #ccc;
+}
+
+.calculated-wage {
+  background: #1a1a35;
+  border: 1px solid #00f0ff33;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.calculated-wage strong {
+  color: #00f0ff;
+}

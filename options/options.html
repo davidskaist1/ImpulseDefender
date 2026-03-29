@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Impulse Defender — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Impulse Defender</h1>
+      <p class="subtitle">Settings</p>
+    </header>
+
+    <!-- Wage Section -->
+    <section class="card">
+      <h2>💰 Your Income</h2>
+      <div class="field-group">
+        <label>How do you want to enter your income?</label>
+        <div class="wage-type-toggle">
+          <button class="wage-type-btn active" data-type="hourly">Hourly Rate</button>
+          <button class="wage-type-btn" data-type="salary">Yearly Salary</button>
+        </div>
+      </div>
+      <div class="field-group" id="hourlyWageGroup">
+        <label for="hourlyWage">Hourly Rate ($)</label>
+        <input type="number" id="hourlyWage" min="0" step="0.01" placeholder="25.00">
+      </div>
+      <div class="field-group" id="salaryGroup" style="display:none;">
+        <label for="yearlySalary">Yearly Salary ($)</label>
+        <input type="number" id="yearlySalary" min="0" step="100" placeholder="52,000">
+        <p class="hint">We'll calculate your hourly rate assuming 2,080 work hours/year (40 hrs/week × 52 weeks).</p>
+      </div>
+      <div class="field-group" id="calculatedWageDisplay" style="display:none;">
+        <div class="calculated-wage">Effective hourly rate: <strong id="calculatedHourly">$0.00/hr</strong></div>
+      </div>
+      <div class="field-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="postTax">
+          <span class="toggle-slider"></span>
+          This is my post-tax (take-home) income
+        </label>
+        <p class="hint">If unchecked, we'll estimate ~25% tax to show your real take-home cost.</p>
+      </div>
+    </section>
+
+    <!-- Cooldown Section -->
+    <section class="card">
+      <h2>⏳ Default Cool Down</h2>
+      <div class="field-group">
+        <label for="defaultCooldown">Default lock duration</label>
+        <select id="defaultCooldown">
+          <option value="1">1 hour</option>
+          <option value="4">4 hours</option>
+          <option value="12">12 hours</option>
+          <option value="24" selected>24 hours</option>
+          <option value="48">48 hours (2 days)</option>
+          <option value="72">72 hours (3 days)</option>
+          <option value="168">1 week</option>
+          <option value="custom">Custom...</option>
+        </select>
+      </div>
+      <div class="field-group" id="customCooldownGroup" style="display:none;">
+        <label for="customCooldownHours">Custom duration (hours)</label>
+        <input type="number" id="customCooldownHours" min="1" max="720" placeholder="36">
+      </div>
+    </section>
+
+    <!-- Auto-Detect Section -->
+    <section class="card">
+      <h2>🛡️ Shopping Site Detection</h2>
+      <div class="field-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="autoDetect" checked>
+          <span class="toggle-slider"></span>
+          Show nudge banner on shopping sites
+        </label>
+      </div>
+      <div class="field-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="cartIntercept" checked>
+          <span class="toggle-slider"></span>
+          Show life-cost overlay near "Add to Cart" buttons
+        </label>
+      </div>
+      <div class="field-group">
+        <label>Monitored shopping sites</label>
+        <div id="siteList" class="site-list"></div>
+        <div class="add-site-row">
+          <input type="text" id="newSite" placeholder="e.g., shop.example.com">
+          <button id="addSiteBtn" class="btn-small">+ Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notifications -->
+    <section class="card">
+      <h2>🔔 Notifications</h2>
+      <div class="field-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="notifications" checked>
+          <span class="toggle-slider"></span>
+          Notify me when a cooldown expires
+        </label>
+      </div>
+    </section>
+
+    <!-- Data -->
+    <section class="card">
+      <h2>📊 Data</h2>
+      <button id="resetStats" class="btn-danger">Reset All Stats</button>
+      <button id="clearItems" class="btn-danger">Clear All Saved Items</button>
+      <button id="exportData" class="btn-secondary">Export My Data</button>
+    </section>
+
+    <div class="save-bar">
+      <span id="saveStatus"></span>
+      <button id="saveBtn" class="btn-primary">Save Settings</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

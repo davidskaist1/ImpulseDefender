@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Impulse Defender</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">🛡️ Impulse Defender</div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="calculator">Calculator</button>
+      <button class="tab" data-tab="cooldowns">Cooldowns <span id="cooldownBadge" class="badge" style="display:none;">0</span></button>
+      <button class="tab" data-tab="stats">Stats</button>
+    </nav>
+
+    <!-- Calculator Tab -->
+    <div class="tab-content active" id="tab-calculator">
+      <!-- Wage display -->
+      <div class="wage-bar" id="wageBar">
+        <span>Your wage: <strong id="wageDisplay">Not set</strong></span>
+        <button id="editWageBtn" class="link-btn">Edit</button>
+      </div>
+      <div class="wage-edit" id="wageEdit" style="display:none;">
+        <div class="wage-edit-toggle">
+          <button class="wage-edit-type active" data-type="hourly">Hourly</button>
+          <button class="wage-edit-type" data-type="salary">Salary</button>
+        </div>
+        <div class="wage-edit-inputs">
+          <input type="number" id="inlineWage" min="0" step="0.01" placeholder="$/hr">
+          <input type="number" id="inlineSalary" min="0" step="100" placeholder="$/year" style="display:none;">
+          <button id="saveWageBtn" class="btn-small">Save</button>
+        </div>
+      </div>
+
+      <!-- Item Input -->
+      <div class="input-section">
+        <input type="text" id="itemName" placeholder="What are you buying?" class="input-main">
+        <div class="input-row">
+          <div class="input-with-prefix">
+            <span class="prefix">$</span>
+            <input type="number" id="itemPrice" min="0" step="0.01" placeholder="Price">
+          </div>
+          <input type="url" id="itemUrl" placeholder="Link (optional)">
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="result" class="result" style="display:none;">
+        <div class="result-main">
+          <span class="result-label">This costs you</span>
+          <span class="result-hours" id="resultHours">0</span>
+          <span class="result-unit" id="resultUnit">hours of your life</span>
+        </div>
+        <div class="result-visual" id="resultVisual"></div>
+        <div class="result-message" id="resultMessage"></div>
+      </div>
+
+      <!-- Cooldown Picker -->
+      <div id="cooldownPicker" class="cooldown-picker" style="display:none;">
+        <label>Lock for:</label>
+        <div class="cooldown-options">
+          <button class="cooldown-opt" data-hours="1">1h</button>
+          <button class="cooldown-opt" data-hours="4">4h</button>
+          <button class="cooldown-opt" data-hours="12">12h</button>
+          <button class="cooldown-opt selected" data-hours="24">24h</button>
+          <button class="cooldown-opt" data-hours="48">2d</button>
+          <button class="cooldown-opt" data-hours="72">3d</button>
+          <button class="cooldown-opt" data-hours="168">1w</button>
+          <button class="cooldown-opt" data-hours="custom">Custom</button>
+        </div>
+        <div id="customInput" class="custom-input" style="display:none;">
+          <input type="number" id="customHours" min="1" max="720" placeholder="Hours">
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions" id="actions" style="display:none;">
+        <button id="cooldownBtn" class="btn-primary btn-large">
+          🔒 Save & Cool Down
+        </button>
+        <button id="buyAnywayBtn" class="btn-ghost">Buy it anyway</button>
+      </div>
+    </div>
+
+    <!-- Cooldowns Tab -->
+    <div class="tab-content" id="tab-cooldowns">
+      <div id="cooldownList" class="cooldown-list">
+        <div class="empty-state">
+          <p>No items cooling down</p>
+          <p class="hint">Save an item from the calculator to start a cooldown.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Tab -->
+    <div class="tab-content" id="tab-stats">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statMoney">$0</div>
+          <div class="stat-label">Money Saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statHours">0h</div>
+          <div class="stat-label">Hours of Life Saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statDefended">0</div>
+          <div class="stat-label">Impulses Defended</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-value" id="statStreak">0 days</div>
+          <div class="stat-label">Current Streak</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
